@@ -1,5 +1,12 @@
 import express from "express";
-import { login, logout, signin } from "../controllers/auth.controller.js";
+import {
+  checkAuth,
+  login,
+  logout,
+  signin,
+  updateProfile,
+} from "../controllers/auth.controller.js";
+import { protectRoute } from "../middlewares/auth.middleware.js";
 
 const route = express.Router();
 
@@ -8,5 +15,9 @@ route.post("/signup", signin);
 route.post("/login", login);
 
 route.get("/logout", logout);
+
+route.put("/update-profile", protectRoute, updateProfile);
+
+route.get("/check", protectRoute, checkAuth);
 
 export default route;
