@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 
 import { connect_db } from "./lib/db.js";
 import authRoutes from "./routes/auth.route.js";
+import messgaeRoutes from "./routes/message.routes.js";
 
 import dns from "node:dns";
 
@@ -19,6 +20,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
+app.use("/api/message", messgaeRoutes);
 
 app.listen(PORT, () => {
   console.log("Backend Running on 5001");
