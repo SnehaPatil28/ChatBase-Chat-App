@@ -14,7 +14,7 @@ route.post("/signup", signin);
 
 route.post("/login", login);
 
-route.get("/logout", logout);
+route.post("/logout", logout);
 
 route.put("/update-profile", protectRoute, updateProfile);
 

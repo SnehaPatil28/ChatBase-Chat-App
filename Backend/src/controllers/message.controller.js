@@ -1,6 +1,6 @@
 import Message from "../models/message.modal.js";
 import User from "../models/user.model.js";
-import cloudinary from "./../lib/cloudinary";
+import cloudinary from "./../lib/cloudinary.js";
 
 export const getUsersForSidebar = async (req, res) => {
   try {
