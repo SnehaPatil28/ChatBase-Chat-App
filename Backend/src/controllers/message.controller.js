@@ -1,6 +1,7 @@
 import Message from "../models/message.modal.js";
 import User from "../models/user.model.js";
 import cloudinary from "./../lib/cloudinary.js";
+import { io, getReceiverSocketId } from "../lib/socket.js";
 
 export const getUsersForSidebar = async (req, res) => {
   try {
@@ -20,7 +21,7 @@ export const getMessages = async (req, res) => {
     const { id: userToChatId } = req.params;
     const myId = req.user._id;
 
-    const messages = await Message.Find({
+    const messages = await Message.find({
       $or: [
         { senderId: myId, receiverId: userToChatId },
         { senderId: userToChatId, receiverId: myId },
@@ -53,7 +54,12 @@ export const sendMessages = async (req, res) => {
     });
 
     await newMessage.save();
-    // todo: socket.io
+    
+    const recieverSocketId = getReceiverSocketId(receiverId);
+    if (recieverSocketId) {
+      io.to(recieverSocketId).emit("newMessage", newMessage);
+    }
+
     res.status(200).json(newMessage);
   } catch (error) {
     console.log("Error in sendMessage Controller: ", error.message);
